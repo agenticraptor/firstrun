@@ -333,14 +333,14 @@ func wrap(s string, width int) string {
 	for i, wd := range words {
 		if i > 0 {
 			if col+1+len(wd) > width {
-				b.WriteByte('\n')
+				_ = b.WriteByte('\n')
 				col = 0
 			} else {
-				b.WriteByte(' ')
+				_ = b.WriteByte(' ')
 				col++
 			}
 		}
-		b.WriteString(wd)
+		_, _ = b.WriteString(wd)
 		col += len(wd)
 	}
 	return b.String()

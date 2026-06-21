@@ -47,20 +47,20 @@ func Offline(p *plan.Plan) string {
 		for _, s := range p.Steps {
 			parts = append(parts, s.Bin)
 		}
-		b.WriteString(strings.Join(parts, ", "))
-		b.WriteString(".")
+		_, _ = b.WriteString(strings.Join(parts, ", "))
+		_, _ = b.WriteString(".")
 	}
 
 	if effs := summarizeEffects(p.AllEffects()); effs != "" {
-		b.WriteString(" It will ")
-		b.WriteString(effs)
-		b.WriteString(".")
+		_, _ = b.WriteString(" It will ")
+		_, _ = b.WriteString(effs)
+		_, _ = b.WriteString(".")
 	}
 
 	risks := p.AllRisks()
 	if high := topRisk(risks); high != "" {
-		b.WriteString(" Heads up: ")
-		b.WriteString(high)
+		_, _ = b.WriteString(" Heads up: ")
+		_, _ = b.WriteString(high)
 	}
 	return b.String()
 }
@@ -176,7 +176,7 @@ func promptFor(p *plan.Plan, maxBytes int) string {
 			if e.Detail != "" {
 				line += " (" + e.Detail + ")"
 			}
-			b.WriteString(line + "\n")
+			_, _ = b.WriteString(line + "\n")
 		}
 		for _, r := range s.Risks {
 			fmt.Fprintf(&b, "    risk[%s]: %s\n", r.Severity, r.Reason)

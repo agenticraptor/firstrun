@@ -117,7 +117,7 @@ func (m model) View() string {
 		return ""
 	}
 	var b strings.Builder
-	b.WriteString("\n" + titleStyle.Render("What now?") + "\n")
+	_, _ = b.WriteString("\n" + titleStyle.Render("What now?") + "\n")
 	for i, it := range m.items {
 		cursor := "  "
 		label := it.label
@@ -127,6 +127,6 @@ func (m model) View() string {
 		}
 		fmt.Fprintf(&b, "%s%s  %s  %s\n", cursor, label, keyStyle.Render("["+it.key+"]"), descStyle.Render(it.desc))
 	}
-	b.WriteString(descStyle.Render("↑/↓ move · enter confirm · q cancel") + "\n")
+	_, _ = b.WriteString(descStyle.Render("↑/↓ move · enter confirm · q cancel") + "\n")
 	return b.String()
 }

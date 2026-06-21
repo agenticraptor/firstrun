@@ -25,3 +25,6 @@ coverage.html
 # Local env
 .env
 .env.local
+
+# Shell scripts (none are committed; keep local helper scripts out of the repo)
+/*.sh

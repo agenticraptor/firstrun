@@ -226,32 +226,32 @@ func wordLiteral(w *syntax.Word) (string, bool) {
 	for _, part := range w.Parts {
 		switch p := part.(type) {
 		case *syntax.Lit:
-			b.WriteString(p.Value)
+			_, _ = b.WriteString(p.Value)
 		case *syntax.SglQuoted:
-			b.WriteString(p.Value)
+			_, _ = b.WriteString(p.Value)
 		case *syntax.DblQuoted:
 			for _, inner := range p.Parts {
 				switch ip := inner.(type) {
 				case *syntax.Lit:
-					b.WriteString(ip.Value)
+					_, _ = b.WriteString(ip.Value)
 				case *syntax.ParamExp:
-					b.WriteString(paramText(ip))
+					_, _ = b.WriteString(paramText(ip))
 					static = false
 				case *syntax.CmdSubst:
-					b.WriteString("$(…)")
+					_, _ = b.WriteString("$(…)")
 					static = false
 				default:
 					static = false
 				}
 			}
 		case *syntax.ParamExp:
-			b.WriteString(paramText(p))
+			_, _ = b.WriteString(paramText(p))
 			static = false
 		case *syntax.CmdSubst:
-			b.WriteString("$(…)")
+			_, _ = b.WriteString("$(…)")
 			static = false
 		case *syntax.ArithmExp:
-			b.WriteString("$((…))")
+			_, _ = b.WriteString("$((…))")
 			static = false
 		default:
 			static = false
